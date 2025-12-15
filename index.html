@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIKADUO | Gomitas Enchiladas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:radial-gradient(circle at top,#1a0202,#000);
+  color:#fff;
+  min-height:100vh;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+  border-bottom:1px solid #2a0f0f;
+}
+
+nav a{
+  margin-right:20px;
+  color:#fca5a5;
+  font-size:14px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#ef4444;
+  transform:translateY(-3px);
+}
+
+.logo{
+  font-size:24px;
+  font-weight:700;
+  color:#ef4444;
+  text-shadow:0 0 10px #ef4444;
+}
+
+.btn-outline,.btn-primary{
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn-outline{
+  border:1px solid #ef4444;
+  padding:8px 16px;
+  border-radius:20px;
+  color:#ef4444;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,#ef4444,#f97316);
+  padding:8px 18px;
+  border-radius:20px;
+  color:#fff;
+  margin-left:10px;
+}
+
+.btn-outline:hover,
+.btn-primary:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 0 20px rgba(239,68,68,.6);
+}
+
+/* SECCIONES */
+main{
+  padding:60px 20px;
+}
+
+.section{
+  display:none;
+  max-width:1100px;
+  margin:auto;
+  text-align:center;
+  padding:80px 20px;
+  border-radius:30px;
+  background:radial-gradient(circle at top,#2a0202,#000);
+  box-shadow:0 0 80px rgba(239,68,68,.25);
+  animation:fadeUp .6s ease;
+}
+
+.section.active{
+  display:block;
+}
+
+.section p{
+  color:#fca5a5;
+}
+
+/* PRODUCTOS */
+.productos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+
+.card{
+  background:#000;
+  border:1px solid #2a0f0f;
+  border-radius:20px;
+  padding:20px;
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 0 30px rgba(239,68,68,.5);
+}
+
+.card img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+.card h3{
+  color:#ef4444;
+}
+
+.card button{
+  margin-top:12px;
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(135deg,#ef4444,#f97316);
+  color:#fff;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  border-top:1px solid #2a0f0f;
+  padding:40px 20px;
+  margin-top:80px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  font-size:12px;
+  color:#7f1d1d;
+}
+
+.footer-left{
+  text-align:left;
+}
+
+.footer-right{
+  text-align:right;
+}
+
+.footer-right a{
+  display:block;
+  color:#ef4444;
+  cursor:pointer;
+  margin-bottom:6px;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:768px){
+  header{
+    flex-direction:column;
+    gap:15px;
+  }
+  footer{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a onclick="mostrar('inicio')">Inicio</a>
+    <a onclick="mostrar('productos')">Productos</a>
+    <a onclick="mostrar('promos')">Promos</a>
+    <a onclick="mostrar('contacto')">Contacto</a>
+  </nav>
+
+  <div class="logo">PIKADUO 🌶️</div>
+
+  <div>
+    <span class="btn-outline" onclick="instagram()">Instagram</span>
+    <span class="btn-primary" onclick="whatsapp()">Comprar</span>
+  </div>
+</header>
+
+<main>
+
+<section id="inicio" class="section active">
+  <h1>Gomitas enchiladas que pican sabroso 🔥</h1>
+  <p>Antojos con actitud y mucho chile.</p>
+</section>
+
+<section id="productos" class="section">
+  <h1>🍬 Productos Pikaduo</h1>
+
+  <div class="productos">
+
+    <div class="card">
+      <img src="https://sinofudetechnology.com/wp-content/uploads/2024/07/6.7.png" alt="Pikabox">
+      <h3>🔥 PIKABOX 🔥</h3>
+      <p>Combo principal de la casa</p>
+      <p><strong>$2.00</strong></p>
+      <button onclick="ordenar('PIKABOX $2.00')">Ordenar</button>
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSur3uFIRS6aMWm_Bt8mbCrK4GUAqcYSnnnug&s" alt="Maní enchilado">
+      <h3>Maní con sal o chile</h3>
+      <p>Crujiente y picosito</p>
+      <p><strong>$0.25</strong></p>
+      <button onclick="ordenar('Maní $0.25')">Ordenar</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="promos" class="section">
+  <h1>🎉 Promociones</h1>
+  <p>Próximamente… 🔥</p>
+</section>
+
+<section id="contacto" class="section">
+  <h1>📍 Contacto</h1>
+
+  <p>Lunes a Sábado: 10:00 AM – 2:00 PM</p>
+  <p>Domingo: 10:00 AM – 4:00 PM</p>
+  <p>📦 Entregas en puntos acordados</p>
+  <p>🇸🇻 El Salvador</p>
+
+  <!-- MAPA -->
+<div class="map-container">
+  <iframe
+    src="https://www.google.com/maps?q=13.8308026,-89.2687807&z=18&output=embed"
+    allowfullscreen
+    loading="lazy">
+  </iframe>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-left">
+    <p><strong>Propietarios</strong></p>
+    <p>José Lisandro Alfaro Fermán</p>
+    <p>Esmeralda Elizabeth Morales Gómez</p>
+  </div>
+
+  <div class="footer-right">
+    <p><strong>Secciones</strong></p>
+    <a onclick="mostrar('productos')">Productos</a>
+    <a onclick="mostrar('promos')">Promos</a>
+    <a onclick="mostrar('contacto')">Contacto</a>
+  </div>
+</footer>
+
+<script>
+function mostrar(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function instagram(){
+  window.open("https://instagram.com/pikaduo.sv","_blank");
+}
+
+function whatsapp(){
+  const msg = encodeURIComponent("Hola 🌶️ quiero comprar productos Pikaduo");
+  window.open("https://wa.me/50378060460?text="+msg,"_blank");
+}
+
+function ordenar(p){
+  const msg = encodeURIComponent("Hola 🌶️ quiero ordenar: "+p);
+  window.open("https://wa.me/50378060460?text="+msg,"_blank");
+}
+</script>
+
+</body>
+</html>
